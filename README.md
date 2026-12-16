@@ -26,12 +26,12 @@ i-HR was developed as a final year project for **CSP650** at **Universiti Teknol
 
 The login page has one-click buttons for both accounts.
 
-> **Hosted on a free tier:** the first visit after a quiet period takes about a minute to wake up. After that, pages load normally.
+> **Hosted on a free tier and kept awake,** so it normally opens straight away. If it has been asleep, the first visit takes about a minute.
 
 How the demo differs from a real installation:
 
 - **All data is fictional:** 6 vacancies, 20 applicants and 25 applications at every stage, from submitted to hired. The sample résumés are marked "FICTIONAL SAMPLE RÉSUMÉ".
-- **It resets itself.** Every time the server wakes up, the data goes back to the start, and uploaded résumés are deleted. Please don't upload real personal information.
+- **It resets itself** every night at 02:00 Malaysia time and after every update: the data goes back to the start, and uploaded résumés are deleted. Please don't upload real personal information.
 - **No AI service and no e-mail.** New résumés are read by simple built-in rules and labelled "Demo analysis"; the seeded applicants carry pre-computed scores. E-mails are written to the log instead of being sent.
 - **The HR area is open to everyone**, so visitors can try it. In a real installation it only opens from the company network.
 - **A few actions are switched off:** deleting vacancies (closing or archiving still works) and changing the demo passwords.

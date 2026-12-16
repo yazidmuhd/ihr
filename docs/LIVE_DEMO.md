@@ -146,3 +146,26 @@ What the checks cover:
 ## Status
 
 The demo is live at **https://ihr-demo.onrender.com**. All 72 PHP tests and all 14 smoke checks pass.
+
+## Keeping the demo awake (17 Dec 2026)
+
+**Why:** Render's free service sleeps after 15 minutes without visitors. Waking it means starting the 950 MB container, rebuilding the demo data in Neon and waking Neon's database, so the first visitor waited about a minute. A recruiter clicking the link from a résumé should not have to wait.
+
+**Decision (Yazid, option A):** keep it awake with a free outside monitor, and reset the data every night instead of on every wake-up.
+
+| Part | How | Who sets it up |
+|---|---|---|
+| Keep awake | A free monitor (cron-job.org or UptimeRobot) opens `https://ihr-demo.onrender.com/up` every 10 minutes | Yazid creates the account (plan rule: no accounts created by Claude) |
+| Nightly reset | `.github/workflows/demo-reset.yml` calls Render's deploy hook at 02:00 MYT; every start runs `demo:reset` | Yazid copies the deploy hook into GitHub as the secret `RENDER_DEPLOY_HOOK` |
+
+**Why a deploy hook rather than a reset page in the app:** it adds nothing to i-HR that a stranger could call, and the hook can only start a deploy of this one service, unlike a Render API key, which controls the whole account. Render keeps the old copy serving until the new one passes its `/up` health check, so the reset causes no downtime. Without the secret, the workflow only prints a warning.
+
+**Free-plan budget:**
+
+- One always-on service uses about 720–744 of the 750 free instance hours a month, so it must be the only free web service in the Render workspace.
+- The nightly redeploy rebuilds the image, using a few build minutes a night; check the build minutes under Billing in the first month.
+- Neon is woken by the same requests; its free monthly compute allowance covers one small always-on database, but watch the usage page in the first month.
+
+**Also changed:** the smoke-test workflow moved to `actions/checkout`, `setup-node` and `upload-artifact` v5, because GitHub is retiring the Node 20 versions.
+
+**Smoke test history:** 28 of the last 30 daily runs passed (16 Nov – 16 Dec). The two failures (1 and 11 Dec) were in the Playwright step; the log needs a GitHub login to read, so the cause is not yet known.

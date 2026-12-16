@@ -1,0 +1,28 @@
+name: live demo nightly reset
+
+# The demo is kept awake by an outside monitor (docs/LIVE_DEMO.md), so it no longer
+# resets itself when it wakes. This redeploys it every night through Render's deploy hook:
+# each start runs `php artisan demo:reset`, and Render keeps the old copy serving until
+# the new one is healthy, so visitors see no downtime.
+#
+# Needs the repository secret RENDER_DEPLOY_HOOK (Render → ihr-demo → Settings → Deploy Hook).
+on:
+  schedule:
+    - cron: "0 18 * * *"   # 02:00 Malaysia time
+  workflow_dispatch:
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask Render to redeploy the demo
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::RENDER_DEPLOY_HOOK is not set, so the demo was not reset. See docs/LIVE_DEMO.md."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 30 -X POST "$HOOK" > /dev/null
+          echo "Render accepted the redeploy; the demo resets when the new copy starts (about 5 to 10 minutes)."
