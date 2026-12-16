@@ -164,7 +164,7 @@ The demo is live at **https://ihr-demo.onrender.com**. All 72 PHP tests and all 
 
 - One always-on service uses about 720–744 of the 750 free instance hours a month, so it must be the only free web service in the Render workspace.
 - The nightly redeploy rebuilds the image, using a few build minutes a night; check the build minutes under Billing in the first month.
-- Neon is woken by the same requests; its free monthly compute allowance covers one small always-on database, but watch the usage page in the first month.
+- Neon is not kept awake: `/up` uses no session and no database (checked: no cookies, no health-check listener), so Neon still pauses after 5 idle minutes and wakes in about a second for a real visitor. Its free compute allowance is not used up by the pings.
 
 **Also changed:** the smoke-test workflow moved to `actions/checkout`, `setup-node` and `upload-artifact` v5, because GitHub is retiring the Node 20 versions.
 
