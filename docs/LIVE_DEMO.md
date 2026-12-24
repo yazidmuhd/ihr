@@ -1,6 +1,6 @@
 # i-HR live demo: log
 
-The public demo is i-HR running with `DEMO_MODE=true`: fictional data, two ready-made accounts, no e-mail, no AI costs. With `DEMO_MODE` unset, the app behaves exactly as before. The plan is in [LIVE_DEMO_PLAN.md](../LIVE_DEMO_PLAN.md); this file records what was done and why.
+The public demo is i-HR running with `DEMO_MODE=true`: fictional data, two ready-made accounts, no e-mail, no AI costs. With `DEMO_MODE` unset, the app behaves exactly as before. This file records what was done and why.
 
 ## Decisions (agreed with Yazid, 17 Nov 2026)
 
@@ -155,7 +155,7 @@ The demo is live at **https://ihr-demo.onrender.com**. All 72 PHP tests and all 
 
 | Part | How | Who sets it up |
 |---|---|---|
-| Keep awake | A free monitor (cron-job.org or UptimeRobot) opens `https://ihr-demo.onrender.com/up` every 10 minutes | Yazid creates the account (plan rule: no accounts created by Claude) |
+| Keep awake | A free monitor (cron-job.org or UptimeRobot) opens `https://ihr-demo.onrender.com/up` every 10 minutes | Yazid creates the account |
 | Nightly reset | `.github/workflows/demo-reset.yml` calls Render's deploy hook at 02:00 MYT; every start runs `demo:reset` | Yazid copies the deploy hook into GitHub as the secret `RENDER_DEPLOY_HOOK` |
 
 **Why a deploy hook rather than a reset page in the app:** it adds nothing to i-HR that a stranger could call, and the hook can only start a deploy of this one service, unlike a Render API key, which controls the whole account. Render keeps the old copy serving until the new one passes its `/up` health check, so the reset causes no downtime. Without the secret, the workflow only prints a warning.
