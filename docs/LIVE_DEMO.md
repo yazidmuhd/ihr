@@ -1,6 +1,6 @@
 # i-HR live demo: log
 
-The public demo is i-HR running with `DEMO_MODE=true`: fictional data, two ready-made accounts, no e-mail, no AI costs. With `DEMO_MODE` unset, the app behaves exactly as before. The plan is in [LIVE_DEMO_PLAN.md](../LIVE_DEMO_PLAN.md); this file records what was done and why.
+The public demo is i-HR running with `DEMO_MODE=true`: fictional data, two ready-made accounts, no e-mail, no AI costs. With `DEMO_MODE` unset, the app behaves exactly as before. This file records what was done and why.
 
 ## Decisions (agreed with Yazid, 17 Nov 2026)
 
